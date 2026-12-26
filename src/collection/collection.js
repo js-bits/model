@@ -86,11 +86,6 @@ class Collection extends Model {
           const validationResult = [];
           const parentName = parent ? `${parent}.` : '';
 
-          value.forEach((item, index) => {
-            const errors = DataType.validate(ContentType, item, `${parentName}[${index}]`);
-            if (errors) validationResult.push(...errors);
-          });
-
           const { min = 0, max } = options;
           if (min === max && value.length !== options.max) {
             validationResult.push(`"${parentName}size" must be ${max}`);
@@ -98,6 +93,11 @@ class Collection extends Model {
             validationResult.push(`"${parentName}size" must be less then or equal to ${max}`);
           } else if (value.length < min) {
             validationResult.push(`"${parentName}size" must be equal to or more then ${min}`);
+          } else {
+            value.forEach((item, index) => {
+              const errors = DataType.validate(ContentType, item, `${parentName}[${index}]`);
+              if (errors) validationResult.push(...errors);
+            });
           }
 
           const hasErrors = validationResult.length;

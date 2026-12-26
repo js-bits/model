@@ -178,11 +178,8 @@ describe('Model', () => {
               items: [{ name: 'item1' }, {}],
             });
           } catch (error) {
-            expect(error.message).toEqual('Data is not valid: see "error.cause" for details');
-            expect(error.cause).toEqual([
-              '"items.[1].name" required property is not defined',
-              '"items.size" must be 3',
-            ]);
+            expect(error.message).toEqual('Data is not valid: "items.size" must be 3');
+            expect(error.cause).toEqual(['"items.size" must be 3']);
           }
         });
         test('max size', () => {
