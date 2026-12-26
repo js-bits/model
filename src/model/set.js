@@ -25,7 +25,7 @@ Schema.add(Set, setOfRawTypes => {
 
   return new DataType({
     validate: (value, name) => {
-      if (matchType(value, name)) return undefined;
+      if (matchType(value, name) !== undefined) return undefined;
 
       const validationResult = allowedDataTypes.reduce((acc, type) => {
         const errors = DataType.validate(type, value);
