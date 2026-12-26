@@ -94,6 +94,14 @@ describe('Set', () => {
     });
   });
 
+  test('a nullable string accepts null and strings but rejects unrelated values', () => {
+    const TestModel = new Model({ prop: new Set([String, null]) });
+
+    expect(new TestModel({ prop: null }).prop).toBeNull();
+    expect(new TestModel({ prop: 'text' }).prop).toBe('text');
+    expect(TestModel.is({ prop: 0 })).toBe(false);
+  });
+
   describe('valid set of primitive data types', () => {
     const TestModel = new Model({
       subModel: {
